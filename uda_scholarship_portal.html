@@ -1,0 +1,971 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold: #C8960C;
+  --gold-light: #F5E6B0;
+  --gold-dark: #8B6500;
+  --navy: #0A1628;
+  --navy-mid: #162240;
+  --navy-light: #1E3A5F;
+  --cream: #FAFAF7;
+  --white: #FFFFFF;
+  --text-muted: #6B7280;
+  --border: rgba(200,150,12,0.2);
+  --success: #10B981;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+body { font-family: var(--font-body); background: var(--cream); color: var(--navy); }
+
+.portal { max-width: 1100px; margin: 0 auto; }
+
+/* NAV */
+nav {
+  background: var(--navy);
+  padding: 0 2rem;
+  position: sticky; top: 0; z-index: 100;
+  border-bottom: 1px solid rgba(200,150,12,0.3);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px; gap: 1rem;
+}
+.logo-area { display: flex; align-items: center; gap: 10px; }
+.logo-mark {
+  width: 36px; height: 36px; background: var(--gold);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 16px; color: var(--navy); font-weight: 700;
+}
+.logo-text { font-family: var(--font-display); color: var(--white); font-size: 16px; font-weight: 600; line-height: 1.2; }
+.logo-sub { font-size: 10px; color: var(--gold-light); font-weight: 300; letter-spacing: 0.05em; }
+
+.nav-links {
+  display: flex; gap: 0; list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.75); text-decoration: none;
+  font-size: 13px; padding: 0 14px; height: 60px;
+  display: flex; align-items: center; transition: color 0.2s, background 0.2s;
+  border-bottom: 2px solid transparent;
+}
+.nav-links a:hover { color: var(--gold); background: rgba(200,150,12,0.07); border-bottom-color: var(--gold); }
+.nav-links a.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+.nav-actions { display: flex; gap: 8px; }
+.btn-nav { 
+  font-family: var(--font-body); font-size: 13px; font-weight: 500;
+  padding: 7px 16px; border-radius: 6px; cursor: pointer; transition: all 0.2s;
+  text-decoration: none;
+}
+.btn-login { background: transparent; border: 1px solid rgba(200,150,12,0.5); color: var(--gold-light); }
+.btn-login:hover { border-color: var(--gold); color: var(--gold); }
+.btn-register { background: var(--gold); border: 1px solid var(--gold); color: var(--navy); font-weight: 600; }
+.btn-register:hover { background: #E5A80E; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1a4a7a 100%);
+  padding: 5rem 2rem 4rem;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C8960C' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-content { position: relative; max-width: 700px; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(200,150,12,0.15); border: 1px solid rgba(200,150,12,0.35);
+  color: var(--gold-light); font-size: 12px; font-weight: 500;
+  padding: 5px 14px; border-radius: 20px; margin-bottom: 1.5rem;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.hero h1 {
+  font-family: var(--font-display); color: var(--white);
+  font-size: 3rem; font-weight: 700; line-height: 1.15;
+  margin-bottom: 1.2rem;
+}
+.hero h1 span { color: var(--gold); }
+.hero p { color: rgba(255,255,255,0.75); font-size: 1.05rem; line-height: 1.7; margin-bottom: 2rem; max-width: 560px; }
+
+.hero-checks { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-bottom: 2.5rem; }
+.hero-checks span {
+  color: rgba(255,255,255,0.85); font-size: 14px;
+  display: flex; align-items: center; gap: 6px;
+}
+.check-icon { color: var(--gold); font-size: 16px; }
+
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--gold); color: var(--navy); font-family: var(--font-body);
+  font-weight: 600; font-size: 15px; padding: 13px 28px;
+  border-radius: 8px; border: none; cursor: pointer; transition: all 0.2s;
+  text-decoration: none; display: inline-block;
+}
+.btn-primary:hover { background: #E5A80E; transform: translateY(-1px); }
+.btn-outline {
+  background: transparent; color: var(--white); font-family: var(--font-body);
+  font-weight: 500; font-size: 15px; padding: 13px 28px;
+  border-radius: 8px; border: 1px solid rgba(255,255,255,0.4); cursor: pointer;
+  transition: all 0.2s; text-decoration: none; display: inline-block;
+}
+.btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+/* FEES */
+.fees-section { padding: 4rem 2rem; background: var(--white); }
+.section-label { font-size: 12px; color: var(--gold); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+.section-title { font-family: var(--font-display); font-size: 2rem; font-weight: 600; color: var(--navy); margin-bottom: 0.5rem; }
+.section-sub { color: var(--text-muted); font-size: 15px; margin-bottom: 2.5rem; }
+
+.fee-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 2rem; }
+.fee-card {
+  border: 1px solid var(--border); border-radius: 12px; padding: 1.75rem;
+  position: relative; overflow: hidden;
+}
+.fee-card.featured { border-color: var(--gold); background: linear-gradient(135deg, #FFFBF0, #FFF8E5); }
+.fee-badge {
+  position: absolute; top: 12px; right: 12px;
+  background: var(--gold); color: var(--navy); font-size: 10px; font-weight: 700;
+  padding: 3px 10px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.05em;
+}
+.fee-flag { font-size: 28px; margin-bottom: 8px; }
+.fee-country { font-weight: 600; font-size: 15px; color: var(--navy); margin-bottom: 4px; }
+.fee-amount { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: var(--gold-dark); line-height: 1; margin-bottom: 4px; }
+.fee-currency { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+.fee-note { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+/* BENEFITS */
+.benefits-section { padding: 4rem 2rem; background: var(--cream); }
+.benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.benefit-card {
+  background: var(--white); border: 1px solid rgba(10,22,40,0.08);
+  border-radius: 12px; padding: 1.5rem;
+  display: flex; align-items: flex-start; gap: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.benefit-card:hover { border-color: var(--gold); }
+.benefit-icon {
+  width: 40px; height: 40px; border-radius: 8px;
+  background: var(--gold-light); color: var(--gold-dark);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.benefit-text h4 { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+.benefit-text p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+/* ELIGIBILITY */
+.elig-section { padding: 4rem 2rem; background: var(--navy); }
+.elig-section .section-title { color: var(--white); }
+.elig-section .section-label { color: var(--gold); }
+.elig-section .section-sub { color: rgba(255,255,255,0.6); }
+.elig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.elig-item {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(200,150,12,0.2);
+  border-radius: 10px; padding: 1.25rem;
+  display: flex; align-items: center; gap: 10px;
+  color: rgba(255,255,255,0.85); font-size: 14px;
+}
+.elig-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+/* PROCESS */
+.process-section { padding: 4rem 2rem; background: var(--white); }
+.steps-container { display: flex; flex-direction: column; gap: 0; max-width: 600px; margin: 0 auto; }
+.step-row { display: flex; align-items: flex-start; gap: 0; }
+.step-spine { display: flex; flex-direction: column; align-items: center; width: 40px; flex-shrink: 0; }
+.step-num {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--gold); color: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px; flex-shrink: 0;
+}
+.step-line { width: 2px; height: 40px; background: rgba(200,150,12,0.25); }
+.step-content { padding: 4px 0 28px 16px; }
+.step-content h4 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+.step-content p { font-size: 13px; color: var(--text-muted); }
+
+/* REGISTRATION FORM */
+.form-section { padding: 4rem 2rem; background: var(--cream); }
+.form-card {
+  background: var(--white); border-radius: 16px;
+  border: 1px solid rgba(10,22,40,0.08);
+  overflow: hidden; max-width: 780px; margin: 0 auto;
+}
+.form-header {
+  background: var(--navy); padding: 1.5rem 2rem;
+  display: flex; align-items: center; gap: 12px;
+}
+.form-header h3 { font-family: var(--font-display); color: var(--white); font-size: 1.3rem; }
+.form-header-icon { font-size: 24px; color: var(--gold); }
+.form-tabs { display: flex; border-bottom: 1px solid rgba(10,22,40,0.08); }
+.form-tab {
+  padding: 14px 20px; font-size: 13px; font-weight: 500; cursor: pointer;
+  border-bottom: 2px solid transparent; color: var(--text-muted);
+  transition: all 0.2s; background: none; border-top: none; border-left: none; border-right: none;
+  font-family: var(--font-body);
+}
+.form-tab.active { color: var(--gold-dark); border-bottom-color: var(--gold); }
+.form-body { padding: 2rem; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label { font-size: 12px; font-weight: 600; color: var(--navy); text-transform: uppercase; letter-spacing: 0.04em; }
+.form-group input, .form-group select {
+  height: 40px; padding: 0 12px; border-radius: 8px;
+  border: 1px solid rgba(10,22,40,0.15); background: var(--cream);
+  font-family: var(--font-body); font-size: 14px; color: var(--navy);
+  transition: border-color 0.2s; outline: none;
+}
+.form-group input:focus, .form-group select:focus { border-color: var(--gold); }
+.upload-zone {
+  border: 2px dashed rgba(200,150,12,0.35); border-radius: 10px;
+  padding: 1.5rem; text-align: center; cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  background: transparent;
+}
+.upload-zone:hover { border-color: var(--gold); background: rgba(200,150,12,0.04); }
+.upload-icon { font-size: 28px; color: var(--gold); margin-bottom: 6px; }
+.upload-text { font-size: 13px; color: var(--text-muted); }
+.upload-text strong { color: var(--navy); }
+.form-footer { padding: 1rem 2rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(10,22,40,0.06); }
+.form-progress { font-size: 12px; color: var(--text-muted); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* PAYMENT */
+.payment-section { padding: 4rem 2rem; background: var(--white); }
+.payment-card {
+  background: var(--cream); border-radius: 16px;
+  border: 1px solid rgba(10,22,40,0.08);
+  max-width: 560px; margin: 0 auto; overflow: hidden;
+}
+.payment-header { background: var(--navy); padding: 1.5rem 2rem; }
+.payment-header h3 { font-family: var(--font-display); color: var(--white); font-size: 1.3rem; }
+.payment-header p { color: rgba(255,255,255,0.6); font-size: 13px; margin-top: 4px; }
+.payment-body { padding: 1.5rem 2rem; }
+.radio-option {
+  border: 1px solid rgba(10,22,40,0.12); border-radius: 10px;
+  padding: 1rem 1.25rem; margin-bottom: 10px; cursor: pointer;
+  display: flex; align-items: center; gap: 12px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.radio-option:has(input:checked) { border-color: var(--gold); background: rgba(200,150,12,0.05); }
+.radio-option input { accent-color: var(--gold); }
+.radio-label { flex: 1; }
+.radio-label strong { font-size: 14px; color: var(--navy); display: block; }
+.radio-label span { font-size: 12px; color: var(--text-muted); }
+.radio-price { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--gold-dark); }
+
+.payment-methods { margin-top: 1.5rem; }
+.payment-methods h4 { font-size: 13px; font-weight: 600; color: var(--navy); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
+.methods-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.method-pill {
+  border: 1px solid rgba(10,22,40,0.15); border-radius: 8px;
+  padding: 8px 14px; font-size: 13px; font-weight: 500; cursor: pointer;
+  color: var(--navy); background: var(--white); transition: all 0.2s;
+  display: flex; align-items: center; gap: 6px;
+}
+.method-pill:hover, .method-pill.active { border-color: var(--gold); background: var(--gold-light); color: var(--gold-dark); }
+.pay-btn { margin-top: 1.5rem; width: 100%; }
+.pay-btn button {
+  width: 100%; background: var(--gold); color: var(--navy); font-family: var(--font-body);
+  font-weight: 700; font-size: 16px; padding: 14px; border-radius: 10px;
+  border: none; cursor: pointer; transition: background 0.2s;
+}
+.pay-btn button:hover { background: #E5A80E; }
+
+/* TRACKING */
+.track-section { padding: 4rem 2rem; background: var(--cream); }
+.track-card {
+  background: var(--white); border-radius: 16px; border: 1px solid rgba(10,22,40,0.08);
+  max-width: 680px; margin: 0 auto; overflow: hidden;
+}
+.track-header { background: var(--navy); padding: 1.5rem 2rem; }
+.track-header h3 { font-family: var(--font-display); color: var(--white); font-size: 1.3rem; }
+.track-body { padding: 2rem; }
+.track-inputs { display: flex; gap: 12px; margin-bottom: 2rem; }
+.track-inputs input {
+  flex: 1; height: 42px; padding: 0 14px; border-radius: 8px;
+  border: 1px solid rgba(10,22,40,0.15); background: var(--cream);
+  font-family: var(--font-body); font-size: 14px; outline: none; transition: border-color 0.2s;
+}
+.track-inputs input:focus { border-color: var(--gold); }
+.track-inputs button {
+  background: var(--navy); color: var(--white); border: none; border-radius: 8px;
+  padding: 0 20px; font-family: var(--font-body); font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: background 0.2s;
+}
+.track-inputs button:hover { background: var(--navy-light); }
+.status-timeline { display: flex; flex-direction: column; gap: 0; }
+.status-item { display: flex; align-items: flex-start; gap: 12px; padding-bottom: 0; }
+.status-spine { display: flex; flex-direction: column; align-items: center; }
+.status-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid rgba(10,22,40,0.15); background: var(--white);
+  flex-shrink: 0; transition: all 0.2s;
+}
+.status-dot.done { background: var(--success); border-color: var(--success); }
+.status-dot.active { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 4px rgba(200,150,12,0.2); }
+.status-connector { width: 2px; height: 32px; background: rgba(10,22,40,0.1); }
+.status-connector.done { background: var(--success); }
+.status-text { padding-top: 0; margin-left: 4px; padding-bottom: 0; }
+.status-text strong { font-size: 14px; color: var(--navy); display: block; line-height: 1; }
+.status-text span { font-size: 12px; color: var(--text-muted); }
+.status-item.last { margin-bottom: 0; }
+
+/* DASHBOARD */
+.dash-section { padding: 4rem 2rem; background: var(--navy); }
+.dash-section .section-title { color: var(--white); }
+.dash-section .section-sub { color: rgba(255,255,255,0.6); }
+.dash-layout { display: grid; grid-template-columns: 220px 1fr; gap: 16px; max-width: 900px; margin: 0 auto; }
+.dash-sidebar {
+  background: rgba(255,255,255,0.05); border-radius: 14px;
+  border: 1px solid rgba(200,150,12,0.2); overflow: hidden;
+}
+.dash-profile { padding: 1.5rem; border-bottom: 1px solid rgba(200,150,12,0.15); }
+.dash-avatar {
+  width: 44px; height: 44px; border-radius: 50%; background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 16px; color: var(--navy); margin-bottom: 8px;
+}
+.dash-profile h4 { color: var(--white); font-size: 14px; font-weight: 600; }
+.dash-profile p { color: rgba(255,255,255,0.5); font-size: 12px; }
+.dash-menu { padding: 0.75rem 0; }
+.dash-link {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 1.25rem; font-size: 13px; color: rgba(255,255,255,0.65);
+  cursor: pointer; transition: all 0.2s; text-decoration: none;
+  border-left: 3px solid transparent;
+}
+.dash-link:hover { color: var(--white); background: rgba(200,150,12,0.08); }
+.dash-link.active { color: var(--gold-light); background: rgba(200,150,12,0.12); border-left-color: var(--gold); }
+.dash-link i { font-size: 16px; }
+.dash-logout { color: rgba(255,100,100,0.7) !important; margin-top: 4px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 12px !important; }
+
+.dash-main { display: flex; flex-direction: column; gap: 14px; }
+.dash-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.dash-stat {
+  background: rgba(255,255,255,0.06); border-radius: 12px;
+  border: 1px solid rgba(200,150,12,0.15); padding: 1.25rem;
+}
+.dash-stat-label { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+.dash-stat-val { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; color: var(--gold); }
+.dash-stat-sub { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+.dash-card {
+  background: rgba(255,255,255,0.06); border-radius: 12px;
+  border: 1px solid rgba(200,150,12,0.15); padding: 1.25rem;
+}
+.dash-card h4 { color: var(--white); font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+.dash-progress-bar { height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; margin-bottom: 6px; }
+.dash-progress-fill { height: 100%; border-radius: 3px; background: var(--gold); }
+.dash-progress-label { display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.5); }
+.dash-msg {
+  display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.dash-msg:last-child { border-bottom: none; }
+.msg-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); margin-top: 5px; flex-shrink: 0; }
+.msg-text strong { font-size: 13px; color: rgba(255,255,255,0.85); display: block; }
+.msg-text span { font-size: 12px; color: rgba(255,255,255,0.4); }
+
+/* FOOTER */
+footer { background: #070F1D; padding: 3rem 2rem 1.5rem; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+.footer-brand .logo-text { font-size: 18px; }
+.footer-brand p { color: rgba(255,255,255,0.45); font-size: 13px; margin-top: 12px; line-height: 1.6; }
+.footer-brand .contact-item { 
+  display: flex; align-items: center; gap: 8px;
+  color: rgba(255,255,255,0.55); font-size: 13px; margin-top: 8px;
+}
+.footer-brand .contact-item i { color: var(--gold); font-size: 15px; }
+footer h5 { color: var(--gold); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 8px; }
+.footer-links a { color: rgba(255,255,255,0.5); font-size: 13px; text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 1.25rem; display: flex; justify-content: space-between; align-items: center; }
+.footer-bottom p { color: rgba(255,255,255,0.3); font-size: 12px; }
+.footer-legal { display: flex; gap: 16px; }
+.footer-legal a { color: rgba(255,255,255,0.3); font-size: 12px; text-decoration: none; }
+.footer-legal a:hover { color: rgba(255,255,255,0.6); }
+
+@media (max-width: 700px) {
+  .nav-links { display: none; }
+  .hero h1 { font-size: 2rem; }
+  .form-grid { grid-template-columns: 1fr; }
+  .dash-layout { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .dash-stat-row { grid-template-columns: 1fr 1fr; }
+  .track-inputs { flex-direction: column; }
+}
+</style>
+
+<div class="portal">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo-area">
+      <div class="logo-mark">U</div>
+      <div>
+        <div class="logo-text">UDA Scholarship Portal</div>
+        <div class="logo-sub">Study in the United Arab Emirates</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">Scholarships</a></li>
+      <li><a href="#">UAE Universities</a></li>
+      <li><a href="#">Apply Now</a></li>
+      <li><a href="#">Track Application</a></li>
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#" class="btn-nav btn-login">Login</a>
+      <a href="#" class="btn-nav btn-register">Register</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">
+      <i class="ti ti-award" aria-hidden="true"></i>
+      UAE Scholarship Opportunities 2026
+    </div>
+    <h1>Your Gateway to <span>UAE Higher</span> Education</h1>
+    <p>Apply online for scholarship opportunities at participating UAE universities. Begin your journey toward world-class education in the United Arab Emirates.</p>
+    <div class="hero-checks">
+      <span><i class="ti ti-circle-check check-icon" aria-hidden="true"></i> Online Registration</span>
+      <span><i class="ti ti-circle-check check-icon" aria-hidden="true"></i> Secure Document Upload</span>
+      <span><i class="ti ti-circle-check check-icon" aria-hidden="true"></i> Application Status Tracking</span>
+      <span><i class="ti ti-circle-check check-icon" aria-hidden="true"></i> Student Support Services</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary">Apply Now</a>
+      <a href="#" class="btn-outline">Check Status</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEES -->
+<section class="fees-section">
+  <div class="section-label">Registration Fees</div>
+  <div class="section-title">Application Fees</div>
+  <div class="section-sub">Registration fees cover application processing and eligibility assessment.</div>
+  <div class="fee-cards">
+    <div class="fee-card featured">
+      <div class="fee-badge">Most Common</div>
+      <div class="fee-flag">🇪🇹</div>
+      <div class="fee-country">Ethiopian Applicants</div>
+      <div class="fee-amount">$23</div>
+      <div class="fee-currency">USD — One-time fee</div>
+      <div class="fee-note">Covers application processing, document review, and eligibility assessment for Ethiopian nationals.</div>
+    </div>
+    <div class="fee-card">
+      <div class="fee-flag">🌍</div>
+      <div class="fee-country">International Applicants</div>
+      <div class="fee-amount">$50</div>
+      <div class="fee-currency">USD — One-time fee</div>
+      <div class="fee-note">Covers application processing, document verification, and eligibility assessment for all other nationalities.</div>
+    </div>
+  </div>
+  <div style="text-align: center;">
+    <a href="#" class="btn-primary">Start Application</a>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits-section">
+  <div class="section-label">Why Choose UDA</div>
+  <div class="section-title">Benefits & Services</div>
+  <div class="section-sub">Everything you need to secure your UAE university placement.</div>
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-icon"><i class="ti ti-target" aria-hidden="true"></i></div>
+      <div class="benefit-text">
+        <h4>Scholarship Opportunity Matching</h4>
+        <p>Matched to scholarships based on your profile and academic background.</p>
+      </div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon"><i class="ti ti-school" aria-hidden="true"></i></div>
+      <div class="benefit-text">
+        <h4>University Admission Guidance</h4>
+        <p>Expert guidance on selecting and applying to UAE partner universities.</p>
+      </div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon"><i class="ti ti-file-check" aria-hidden="true"></i></div>
+      <div class="benefit-text">
+        <h4>Document Verification Support</h4>
+        <p>Professional review and verification of all required academic documents.</p>
+      </div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon"><i class="ti ti-passport" aria-hidden="true"></i></div>
+      <div class="benefit-text">
+        <h4>Student Visa Guidance</h4>
+        <p>Step-by-step assistance with UAE student visa application procedures.</p>
+      </div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon"><i class="ti ti-layout-dashboard" aria-hidden="true"></i></div>
+      <div class="benefit-text">
+        <h4>Application Tracking Dashboard</h4>
+        <p>Real-time tracking of your application status through our online portal.</p>
+      </div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon"><i class="ti ti-headset" aria-hidden="true"></i></div>
+      <div class="benefit-text">
+        <h4>Dedicated Student Support</h4>
+        <p>Personal support team to assist throughout your application journey.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ELIGIBILITY -->
+<section class="elig-section">
+  <div style="max-width: 700px; margin: 0 auto;">
+    <div class="section-label">Requirements</div>
+    <div class="section-title">Eligibility Documents</div>
+    <div class="section-sub">Applicants should prepare the following documents for submission.</div>
+    <div class="elig-grid">
+      <div class="elig-item"><div class="elig-dot"></div> Passport Copy</div>
+      <div class="elig-item"><div class="elig-dot"></div> Academic Certificates</div>
+      <div class="elig-item"><div class="elig-dot"></div> Academic Transcripts</div>
+      <div class="elig-item"><div class="elig-dot"></div> Curriculum Vitae (CV)</div>
+      <div class="elig-item"><div class="elig-dot"></div> Passport-size Photograph</div>
+      <div class="elig-item"><div class="elig-dot"></div> English Language Results</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <div style="text-align: center; margin-bottom: 2.5rem;">
+    <div class="section-label" style="text-align: center;">How It Works</div>
+    <div class="section-title">Application Process</div>
+    <div class="section-sub">Seven simple steps from registration to scholarship decision.</div>
+  </div>
+  <div class="steps-container">
+    <div class="step-row">
+      <div class="step-spine">
+        <div class="step-num">1</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content"><h4>Create Account</h4><p>Register on the portal and verify your email address.</p></div>
+    </div>
+    <div class="step-row">
+      <div class="step-spine">
+        <div class="step-num">2</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content"><h4>Complete Online Application</h4><p>Fill in your personal and academic information.</p></div>
+    </div>
+    <div class="step-row">
+      <div class="step-spine">
+        <div class="step-num">3</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content"><h4>Upload Documents</h4><p>Securely upload all required supporting documents.</p></div>
+    </div>
+    <div class="step-row">
+      <div class="step-spine">
+        <div class="step-num">4</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content"><h4>Pay Registration Fee</h4><p>Complete payment via your preferred method.</p></div>
+    </div>
+    <div class="step-row">
+      <div class="step-spine">
+        <div class="step-num">5</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content"><h4>Application Review</h4><p>Our team reviews your eligibility and documentation.</p></div>
+    </div>
+    <div class="step-row">
+      <div class="step-spine">
+        <div class="step-num">6</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content"><h4>University Processing</h4><p>Your application is forwarded to UAE partner universities.</p></div>
+    </div>
+    <div class="step-row">
+      <div class="step-spine">
+        <div class="step-num">7</div>
+      </div>
+      <div class="step-content"><h4>Scholarship Decision</h4><p>Receive notification of your scholarship outcome.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="form-section">
+  <div style="text-align: center; margin-bottom: 2rem;">
+    <div class="section-label">Student Registration</div>
+    <div class="section-title">Online Application Form</div>
+  </div>
+  <div class="form-card">
+    <div class="form-header">
+      <i class="ti ti-user-plus form-header-icon" aria-hidden="true"></i>
+      <h3>Student Application</h3>
+    </div>
+    <div class="form-tabs">
+      <button class="form-tab active" onclick="switchTab(this,'tab-personal')">Personal Info</button>
+      <button class="form-tab" onclick="switchTab(this,'tab-academic')">Academic Info</button>
+      <button class="form-tab" onclick="switchTab(this,'tab-docs')">Documents</button>
+    </div>
+    <div class="form-body">
+      <div class="tab-content active" id="tab-personal">
+        <div class="form-grid">
+          <div class="form-group full"><label>Full Name</label><input type="text" placeholder="Enter your full name"></div>
+          <div class="form-group"><label>Date of Birth</label><input type="date"></div>
+          <div class="form-group"><label>Gender</label>
+            <select><option>Select gender</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select>
+          </div>
+          <div class="form-group"><label>Nationality</label><input type="text" placeholder="e.g. Ethiopian"></div>
+          <div class="form-group"><label>Passport Number</label><input type="text" placeholder="Passport number"></div>
+          <div class="form-group full"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+XXX XXX XXX XXX"></div>
+          <div class="form-group"><label>Country of Residence</label><input type="text" placeholder="Current country"></div>
+        </div>
+      </div>
+      <div class="tab-content" id="tab-academic">
+        <div class="form-grid">
+          <div class="form-group"><label>Highest Qualification</label>
+            <select><option>Select qualification</option><option>High School</option><option>Diploma</option><option>Bachelor's Degree</option><option>Master's Degree</option></select>
+          </div>
+          <div class="form-group"><label>Field of Study</label><input type="text" placeholder="e.g. Engineering"></div>
+          <div class="form-group"><label>Graduation Year</label><input type="number" placeholder="e.g. 2024"></div>
+          <div class="form-group"><label>GPA / Grade</label><input type="text" placeholder="e.g. 3.8 / 4.0"></div>
+          <div class="form-group"><label>Preferred Program</label>
+            <select><option>Select program</option><option>Engineering</option><option>Business</option><option>Medicine</option><option>IT & Computing</option><option>Architecture</option></select>
+          </div>
+          <div class="form-group"><label>Preferred UAE University</label>
+            <select><option>Select university</option><option>UAE University</option><option>American University of Sharjah</option><option>Khalifa University</option><option>University of Dubai</option></select>
+          </div>
+        </div>
+      </div>
+      <div class="tab-content" id="tab-docs">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Upload Passport</label>
+            <div class="upload-zone">
+              <div class="upload-icon"><i class="ti ti-upload" aria-hidden="true"></i></div>
+              <div class="upload-text"><strong>Click to upload</strong> or drag and drop<br>PDF, JPG, PNG (max 5MB)</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Upload CV</label>
+            <div class="upload-zone">
+              <div class="upload-icon"><i class="ti ti-file-text" aria-hidden="true"></i></div>
+              <div class="upload-text"><strong>Click to upload</strong> or drag and drop<br>PDF, DOC (max 5MB)</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Upload Certificate</label>
+            <div class="upload-zone">
+              <div class="upload-icon"><i class="ti ti-certificate" aria-hidden="true"></i></div>
+              <div class="upload-text"><strong>Click to upload</strong><br>PDF, JPG, PNG (max 5MB)</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Upload Transcript</label>
+            <div class="upload-zone">
+              <div class="upload-icon"><i class="ti ti-file-description" aria-hidden="true"></i></div>
+              <div class="upload-text"><strong>Click to upload</strong><br>PDF, JPG, PNG (max 5MB)</div>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label>Additional Documents</label>
+            <div class="upload-zone">
+              <div class="upload-icon"><i class="ti ti-folder-plus" aria-hidden="true"></i></div>
+              <div class="upload-text"><strong>Click to upload additional documents</strong><br>English test results, photos, supporting letters (max 10MB)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="form-footer">
+      <span class="form-progress">Step 1 of 3 — Personal Information</span>
+      <button class="btn-primary" style="font-size: 14px; padding: 10px 24px;">Next Step →</button>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<section class="payment-section">
+  <div style="text-align: center; margin-bottom: 2rem;">
+    <div class="section-label">Secure Payment</div>
+    <div class="section-title">Pay Registration Fee</div>
+  </div>
+  <div class="payment-card">
+    <div class="payment-header">
+      <h3>Choose Applicant Category</h3>
+      <p>Select your category to see the applicable registration fee</p>
+    </div>
+    <div class="payment-body">
+      <label class="radio-option">
+        <input type="radio" name="applicant-type" value="eth" checked>
+        <div class="radio-label">
+          <strong>🇪🇹 Ethiopian Applicant</strong>
+          <span>For Ethiopian nationals</span>
+        </div>
+        <div class="radio-price">$23</div>
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="applicant-type" value="intl">
+        <div class="radio-label">
+          <strong>🌍 International Applicant</strong>
+          <span>For all other nationalities</span>
+        </div>
+        <div class="radio-price">$50</div>
+      </label>
+      <div class="payment-methods">
+        <h4>Payment Method</h4>
+        <div class="methods-grid" id="methods">
+          <div class="method-pill active" onclick="selectMethod(this)"><i class="ti ti-credit-card" aria-hidden="true"></i> Visa</div>
+          <div class="method-pill" onclick="selectMethod(this)"><i class="ti ti-credit-card" aria-hidden="true"></i> Mastercard</div>
+          <div class="method-pill" onclick="selectMethod(this)"><i class="ti ti-device-mobile" aria-hidden="true"></i> Telebirr</div>
+          <div class="method-pill" onclick="selectMethod(this)"><i class="ti ti-building-bank" aria-hidden="true"></i> Bank Transfer</div>
+          <div class="method-pill" onclick="selectMethod(this)"><i class="ti ti-wallet" aria-hidden="true"></i> Mobile Money</div>
+        </div>
+      </div>
+      <div class="pay-btn">
+        <button><i class="ti ti-lock" aria-hidden="true" style="margin-right: 8px;"></i>Pay Now — Secure Payment</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACKING -->
+<section class="track-section">
+  <div style="text-align: center; margin-bottom: 2rem;">
+    <div class="section-label">Application Status</div>
+    <div class="section-title">Track Your Application</div>
+  </div>
+  <div class="track-card">
+    <div class="track-header">
+      <h3>Application Status Tracker</h3>
+    </div>
+    <div class="track-body">
+      <div class="track-inputs">
+        <input type="text" placeholder="Application Number (e.g. UDA-2026-00123)">
+        <input type="text" placeholder="Passport Number">
+        <button>Search</button>
+      </div>
+      <div class="status-timeline">
+        <div class="status-item">
+          <div class="status-spine">
+            <div class="status-dot done"></div>
+            <div class="status-connector done"></div>
+          </div>
+          <div class="status-text" style="padding-bottom: 20px; margin-left: 4px;">
+            <strong style="color: var(--success);">Submitted</strong>
+            <span>Application received — 14 May 2026</span>
+          </div>
+        </div>
+        <div class="status-item">
+          <div class="status-spine">
+            <div class="status-dot active"></div>
+            <div class="status-connector"></div>
+          </div>
+          <div class="status-text" style="padding-bottom: 20px; margin-left: 4px;">
+            <strong style="color: var(--gold-dark);">Under Review</strong>
+            <span>Currently being assessed by our team</span>
+          </div>
+        </div>
+        <div class="status-item">
+          <div class="status-spine">
+            <div class="status-dot"></div>
+            <div class="status-connector"></div>
+          </div>
+          <div class="status-text" style="padding-bottom: 20px; margin-left: 4px;">
+            <strong>Documents Required</strong>
+            <span>Awaiting document verification</span>
+          </div>
+        </div>
+        <div class="status-item">
+          <div class="status-spine">
+            <div class="status-dot"></div>
+            <div class="status-connector"></div>
+          </div>
+          <div class="status-text" style="padding-bottom: 20px; margin-left: 4px;">
+            <strong>University Processing</strong>
+            <span>Forwarded to partner universities</span>
+          </div>
+        </div>
+        <div class="status-item">
+          <div class="status-spine">
+            <div class="status-dot"></div>
+            <div class="status-connector"></div>
+          </div>
+          <div class="status-text" style="padding-bottom: 20px; margin-left: 4px;">
+            <strong>Scholarship Decision</strong>
+            <span>Awaiting final decision</span>
+          </div>
+        </div>
+        <div class="status-item last">
+          <div class="status-spine">
+            <div class="status-dot"></div>
+          </div>
+          <div class="status-text" style="margin-left: 4px;">
+            <strong>Completed</strong>
+            <span>Application process finalised</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="dash-section">
+  <div style="text-align: center; margin-bottom: 2rem;">
+    <div class="section-label" style="color: var(--gold);">Student Portal</div>
+    <div class="section-title">Student Dashboard</div>
+    <div class="section-sub">Manage your application, documents, and messages in one place.</div>
+  </div>
+  <div class="dash-layout">
+    <div class="dash-sidebar">
+      <div class="dash-profile">
+        <div class="dash-avatar">JS</div>
+        <h4>John Student</h4>
+        <p>UDA-2026-00123</p>
+      </div>
+      <div class="dash-menu">
+        <a href="#" class="dash-link active"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard</a>
+        <a href="#" class="dash-link"><i class="ti ti-file-description" aria-hidden="true"></i> My Application</a>
+        <a href="#" class="dash-link"><i class="ti ti-folder" aria-hidden="true"></i> Documents</a>
+        <a href="#" class="dash-link"><i class="ti ti-credit-card" aria-hidden="true"></i> Payments</a>
+        <a href="#" class="dash-link"><i class="ti ti-message" aria-hidden="true"></i> Messages</a>
+        <a href="#" class="dash-link"><i class="ti ti-star" aria-hidden="true"></i> Scholarship Updates</a>
+        <a href="#" class="dash-link"><i class="ti ti-settings" aria-hidden="true"></i> Account Settings</a>
+        <a href="#" class="dash-link dash-logout"><i class="ti ti-logout" aria-hidden="true"></i> Logout</a>
+      </div>
+    </div>
+    <div class="dash-main">
+      <div class="dash-stat-row">
+        <div class="dash-stat">
+          <div class="dash-stat-label">Application</div>
+          <div class="dash-stat-val">Active</div>
+          <div class="dash-stat-sub">Under review</div>
+        </div>
+        <div class="dash-stat">
+          <div class="dash-stat-label">Documents</div>
+          <div class="dash-stat-val">4/6</div>
+          <div class="dash-stat-sub">Uploaded</div>
+        </div>
+        <div class="dash-stat">
+          <div class="dash-stat-label">Payment</div>
+          <div class="dash-stat-val">Paid</div>
+          <div class="dash-stat-sub">USD $23</div>
+        </div>
+      </div>
+      <div class="dash-card">
+        <h4>Application Progress</h4>
+        <div class="dash-progress-bar"><div class="dash-progress-fill" style="width: 60%;"></div></div>
+        <div class="dash-progress-label"><span>Step 4 of 7</span><span>60%</span></div>
+      </div>
+      <div class="dash-card">
+        <h4>Recent Messages</h4>
+        <div class="dash-msg">
+          <div class="msg-dot"></div>
+          <div class="msg-text">
+            <strong>Application received successfully</strong>
+            <span>UDA Support Team — 14 May 2026</span>
+          </div>
+        </div>
+        <div class="dash-msg">
+          <div class="msg-dot" style="background: rgba(255,255,255,0.2);"></div>
+          <div class="msg-text">
+            <strong>Please upload your English language results</strong>
+            <span>Document Review Team — 10 May 2026</span>
+          </div>
+        </div>
+        <div class="dash-msg">
+          <div class="msg-dot" style="background: rgba(255,255,255,0.2);"></div>
+          <div class="msg-text">
+            <strong>Welcome to the UDA Scholarship Portal</strong>
+            <span>System — 8 May 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-area">
+        <div class="logo-mark">U</div>
+        <div>
+          <div class="logo-text">UDA Scholarship Portal</div>
+          <div class="logo-sub">Study in the United Arab Emirates</div>
+        </div>
+      </div>
+      <p>Connecting students with UAE scholarship opportunities and university placements through a secure, transparent application process.</p>
+      <div class="contact-item"><i class="ti ti-mail" aria-hidden="true"></i> info@udascholarship.org</div>
+      <div class="contact-item"><i class="ti ti-phone" aria-hidden="true"></i> +XXX XXX XXX XXX</div>
+      <div class="contact-item"><i class="ti ti-map-pin" aria-hidden="true"></i> UAE Representative Office</div>
+    </div>
+    <div>
+      <h5>Quick Links</h5>
+      <ul class="footer-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Scholarships</a></li>
+        <li><a href="#">UAE Universities</a></li>
+        <li><a href="#">Apply Now</a></li>
+        <li><a href="#">Track Application</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Support</h5>
+      <ul class="footer-links">
+        <li><a href="#">How to Apply</a></li>
+        <li><a href="#">Document Requirements</a></li>
+        <li><a href="#">Payment Guide</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Student Testimonials</a></li>
+        <li><a href="#">Partner Universities</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Copyright © 2026 UDA Scholarship Portal. All Rights Reserved.</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<script>
+function switchTab(btn, id) {
+  document.querySelectorAll('.form-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).classList.add('active');
+  const labels = { 'tab-personal': 'Step 1 of 3 — Personal Information', 'tab-academic': 'Step 2 of 3 — Academic Information', 'tab-docs': 'Step 3 of 3 — Document Upload' };
+  document.querySelector('.form-progress').textContent = labels[id];
+}
+function selectMethod(el) {
+  document.querySelectorAll('.method-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+}
+</script>
